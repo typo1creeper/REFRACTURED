@@ -48,7 +48,7 @@ An optional supporting combat idea is **Refraction**, where some projectiles spl
 
 ## 3. Update 0.1 scope — playable vertical slice
 
-The first build should prove that the basic gameplay is fun before adding a large amount of content.
+The first build should prove that the basic gameplay is fun before adding a large amount of content. The finished game is intended to grow toward many floors and approximately 40-minute runs, but Update 0.1 builds and validates only the first short steampunk floor.
 
 ### Player and character identity
 
@@ -82,12 +82,19 @@ Three simple enemies with distinct behavior:
 
 ### Room and run loop
 
-- One combat room with walls and obstacles.
+- A seeded procedural floor graph assembled from authored room templates.
+- Approximately 8–10 possible rooms with a short critical path: start, 3–4 regular rooms, treasure, shop, optional challenge, 0–1 secret, and boss.
+- Boss placed near the greatest graph distance from the start.
+- Secret-room candidates must touch at least two existing non-secret rooms.
 - Doors lock when combat begins and open after all enemies are defeated.
-- Several enemy waves or encounters.
+- Cleared rooms remain cleared, and players can backtrack through visited rooms.
+- Persistent per-run state for pickups, shop purchases, challenges, and revealed secrets.
+- A minimap showing discovered rooms while preserving secret-room concealment.
 - A simple run timer and room counter.
 - Death screen and immediate restart.
-- A small test dungeon can be added after the single-room loop is stable.
+- Direct successful runs target roughly 1–2 minutes; thorough exploration can approach 5 minutes.
+
+See [Room and Floor System](ROOM_AND_FLOOR_SYSTEM.md) for generation rules, room contracts, backtracking behavior, and testing requirements.
 
 ### First upgrade selection
 
@@ -187,6 +194,8 @@ Update 0.1 is complete when:
 - A complete loop from menu to gameplay to death/restart works.
 - Movement, aiming, primary attacks, innate abilities, and active items work with keyboard/mouse and controller.
 - The player can fight all three enemy types and select upgrades.
+- Generated floors are connected, reproducible by seed, obey mandatory special-room rules, and support backtracking without resetting cleared rooms.
+- Automated generation checks pass across thousands of seeds without an unreachable room or unbounded retry.
 - At least one upgrade visibly changes projectile behavior rather than only changing a number.
 - UI remains usable at common 16:9 desktop sizes and on a simulated mobile viewport.
 - No known crash or progression-blocking bug remains.
@@ -216,7 +225,7 @@ These are good future features, but including them now would delay the first pla
 4. Add the Brass Warden using the shared shell and melee components.
 5. Prototype the Gyreblade and tethered-ball physics in isolated test rooms.
 6. Build the three enemy behaviors.
-7. Add room combat flow and spawning.
+7. Add seeded floor-graph generation, room persistence, backtracking, combat flow, spawning, special-room rules, and minimap.
 8. Add data-driven tagged upgrades and the selection screen.
 9. Add menus, HUD, settings, and mobile controls.
 10. Add placeholder art, feedback effects, and audio.
