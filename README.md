@@ -2,7 +2,7 @@
 
 A fast-paced, room-based pixel-art action roguelite being developed with Godot 4.7.
 
-REFRACTURED combines medieval kingdoms, unstable magic, and steam-powered technology. Its planned signature **Refraction** system will let projectiles split, reflect, transform, and form unusual combinations through upgrades.
+REFRACTURED begins in a steampunk world of brass machinery, steam, pressure weapons, and industry. Later in the game, unstable rifts pull creatures, equipment, and pieces of environments from other times and realities—including medieval and magical worlds, the cowboy era, the Ice Age, and the Neanderthal era.
 
 ## Development status
 

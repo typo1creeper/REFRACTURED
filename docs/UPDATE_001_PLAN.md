@@ -7,7 +7,9 @@
 
 ## 1. The game identity
 
-REFRACTURED is a fast room-based action roguelite set in a fractured world where medieval kingdoms, unstable magic, and steam-powered technology have collided.
+REFRACTURED is a fast room-based action roguelite that begins in a clearly steampunk world. As a run or the wider story progresses, unstable rifts tear open and pull people, creatures, weapons, and pieces of environments out of other eras.
+
+Those intrusions can include medieval societies, magical worlds, the cowboy era, the Ice Age, and the Neanderthal era. They should appear mainly in the middle and late game so the opening has time to establish a strong steampunk identity before reality begins to fracture.
 
 The player enters a changing dungeon, fights enemies in sealed rooms, collects strange relics, creates powerful item combinations, defeats a boss, and either escapes stronger or dies and begins a new run.
 
@@ -19,16 +21,21 @@ The player enters a changing dungeon, fights enemies in sealed rooms, collects s
 4. **Readable pixel art** — clear silhouettes and effects even during chaotic fights.
 5. **A distinct identity** — inspiration from room-based roguelites without copying their characters, rooms, items, or story.
 
-## 2. Signature mechanic: Refraction
+## 2. Signature concept: temporal rifts
 
-The first unique mechanic should be **Refraction**. Certain attacks and objects interact with arcane crystal energy:
+The world's defining idea is **temporal fracture**. The adventure starts with steam engines, brass machinery, soot, pressure weapons, and industrial cities. Later, rifts make the world increasingly unpredictable by bringing in fragments from other times or realities:
 
-- Projectiles can split into weaker rays.
-- Elements can change after passing through a prism.
-- Reflected attacks can gain damage or special effects.
-- Later relic combinations can create chains, ricochets, beams, explosions, or orbiting fragments.
+- Medieval warriors, castles, and weapons.
+- Magical creatures, artifacts, and impossible environments.
+- Cowboys, frontier technology, and desert settlements.
+- Ice Age animals and frozen terrain.
+- Neanderthal-era hunters, tools, and wilderness.
 
-Update 0.1 will establish the underlying projectile modifier system, but begin with only one visible refraction upgrade. This keeps the first build achievable while preparing the code for unusual future combinations.
+Rifts should do more than change decoration. They can alter rooms, introduce enemies with unfamiliar behavior, and allow cross-era item combinations—for example, a revolver modified by a magical rune or a steam weapon that launches Ice Age shards.
+
+Update 0.1 will focus on making the steampunk foundation fun. It may include subtle visual foreshadowing or one small unstable rift, but full historical eras are intentionally reserved for later updates.
+
+An optional supporting combat idea is **Refraction**, where some projectiles split, reflect, or transform. This is not yet locked in as the game's main mechanic; the temporal rifts are the core identity.
 
 ## 3. Update 0.1 scope — playable vertical slice
 
@@ -157,7 +164,7 @@ Update 0.1 is complete when:
 - A complete loop from menu to gameplay to death/restart works.
 - Movement, aiming, firing, and dodging work with keyboard/mouse and controller.
 - The player can fight all three enemy types and select upgrades.
-- At least one upgrade visibly refracts or splits a projectile.
+- At least one upgrade visibly changes projectile behavior rather than only changing a number.
 - UI remains usable at common 16:9 desktop sizes and on a simulated mobile viewport.
 - No known crash or progression-blocking bug remains.
 - Scripts use static typing where it improves safety.
@@ -198,5 +205,5 @@ Before Stage 2, confirm or change these defaults:
 - **Primary controls:** WASD + mouse, twin-stick controller, and optional twin-stick mobile controls.
 - **First character:** The Artificer using an Aether Pistol.
 - **First build:** one polished combat room and upgrade loop rather than a broad but unfinished dungeon.
-- **Visual tone:** dark industrial environments with bright cyan/magenta/gold magical effects.
+- **Visual tone:** a strong brass-and-steel industrial opening; later eras receive distinct palettes and silhouettes when rifts are introduced.
 - **Difficulty:** challenging but forgiving enough to learn; quick restart after death.
