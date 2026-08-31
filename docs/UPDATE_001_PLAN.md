@@ -103,27 +103,21 @@ See [Floor 1: The Factory](FLOOR_01_DESIGN.md) for visuals, encounter teaching o
 
 See [Room and Floor System](ROOM_AND_FLOOR_SYSTEM.md) for generation rules, room contracts, backtracking behavior, and testing requirements.
 
-### First upgrade selection
+### Passive and active items
 
-After clearing an encounter, choose one of three upgrades. Initial upgrade pool:
+Important rewards use physical item pedestals:
 
-- **Split Lens** — shots split after striking an enemy.
-- **Overwound Spring** — higher fire rate with slightly wider spread.
-- **Piercing Needle** — projectiles pass through an additional enemy.
-- **Compressed Aether** — more damage but slower projectiles.
-- **Mercury Boots** — faster movement and shorter dash cooldown.
-- **Reinforced Plating** — gain maximum equipment integrity and repair the new segment.
+- Treasure room: one free random treasure-eligible item.
+- Boss: one seeded random eligible item.
+- Shop: visible purchasable items.
+- Challenge room: one item revealed after completion.
+- Regular rooms: primarily currency, repairs, consumables, or no reward rather than an upgrade screen after every encounter.
 
-The upgrade system will be data-driven so future relics can be added without rewriting the player controller. Upgrade tags and fallback transformations will keep unusual characters compatible with the item pool.
+Passive item capacity is unlimited, duplicate passives stack, and every stack has a documented effect. Update 0.1 targets 12 passive items.
 
-### Active items
+Every character also has one carried active-item slot separate from innate character abilities. Active items can be swapped on their pedestals and each uses its own charging strategy. Update 0.1 targets four active items: **Pneumatic Harness**, **Emergency Boiler**, **Pocket Magneto**, and **Chronometer Prototype**.
 
-Every character has a separate slot for collectible active items, even when that character also has an innate active ability. The first proposed items are:
-
-- **Pneumatic Harness** — dash using a short cooldown or regenerating charges.
-- **Emergency Boiler** — steam burst and brief movement boost.
-- **Pocket Magneto** — pull, then repel nearby pickups and light enemies.
-- **Chronometer Prototype** — briefly slow enemies and hostile projectiles.
+Items are data-driven and use capability tags with meaningful alternate effects for incompatible characters. See [Item System](ITEM_SYSTEM.md) for the initial pool, stacking rules, active charging, random selection, and testing requirements.
 
 ### Equipment integrity and repair
 
@@ -141,10 +135,11 @@ See [Equipment Integrity and Repair System](HEALTH_AND_REPAIR_SYSTEM.md) for the
 
 - Main menu with Play, Settings, and Quit.
 - Equipment-integrity display with full, half, and temporary overfixed segments.
-- Dash cooldown indicator.
+- Innate character-ability state indicator.
+- Separate carried active-item icon, charge method, and readiness indicator.
 - Current scrap and room count.
 - Pause menu.
-- Upgrade selection screen.
+- Item-pickup name and character-resolved description.
 - Equipment-failure/results screen.
 - Keyboard/mouse and controller button prompts.
 - Mobile controls designed to be enabled by platform or setting.
@@ -180,7 +175,7 @@ assets/
   fonts/
 data/
   enemies/
-  upgrades/
+  items/
 scenes/
   actors/
   combat/
@@ -201,7 +196,7 @@ docs/
 - `RunManager` — run seed, room progression, collected upgrades, and statistics.
 - `AudioManager` — music and sound buses.
 - `SettingsManager` — volume, display, accessibility, and saved options.
-- Resource-based character, enemy, active-item, and upgrade definitions.
+- Resource-based character, enemy, passive-item, and active-item definitions.
 - Versioned persistent profile containing meta currency and character unlocks.
 - Separate run and persistent currencies.
 - Signals/groups for loose coupling between gameplay systems.
@@ -224,7 +219,7 @@ Update 0.1 is complete when:
 - The project opens without missing-resource or parser errors in Godot 4.7.
 - A complete loop from menu to gameplay to equipment failure/restart works.
 - Movement, aiming, primary attacks, innate abilities, and active items work with keyboard/mouse and controller.
-- The player can fight all three enemy types, read every telegraph, avoid steam hazards, defeat the Robot Engineer's two phases, receive the boss item, and select upgrades.
+- The player can fight all three enemy types, read every telegraph, avoid steam hazards, defeat the Robot Engineer's two phases, and collect the boss item pedestal.
 - The first boss victory permanently adds the framed hammer trophy to the lobby.
 - Generated floors are connected, reproducible by seed, obey mandatory special-room rules, and support backtracking without resetting cleared rooms.
 - Failed and victorious runs award and safely save persistent currency; the Boilerhand can be purchased permanently while the Brass Warden is always available.
@@ -259,7 +254,7 @@ These are good future features, but including them now would delay the first pla
 5. Prototype the Gyreblade and tethered-ball physics in isolated test rooms.
 6. Build the three enemy behaviors.
 7. Add seeded floor-graph generation, room persistence, backtracking, combat flow, spawning, special-room rules, and minimap.
-8. Add data-driven tagged upgrades and the selection screen.
+8. Add item pedestals, unlimited stacking passives, active-item swapping/charging, source pools, and compatibility transformations.
 9. Add menus, HUD, settings, and mobile controls.
 10. Add placeholder art, feedback effects, and audio.
 11. Run automated/static checks and manual gameplay tests.

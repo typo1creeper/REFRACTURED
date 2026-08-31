@@ -172,7 +172,7 @@ PlayerShell
 │   ├── PassiveAbility (optional)
 │   └── ActiveAbility (optional)
 ├── ActiveItemHolder
-└── UpgradeRuntime
+└── ItemEffectRuntime
 ```
 
 - `CharacterDefinition` resources describe scenes, base attributes, UI information, and unlock requirements.
