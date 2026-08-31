@@ -7,11 +7,13 @@
 
 ## 1. The game identity
 
-REFRACTURED is a fast room-based action roguelite that begins in a clearly steampunk world. As a run or the wider story progresses, unstable rifts tear open and pull people, creatures, weapons, and pieces of environments out of other eras.
+REFRACTURED is a fast room-based action roguelite that begins in a clearly steampunk world. Unstable rifts eventually tear open and pull people, creatures, weapons, and pieces of environments out of other eras.
 
-Those intrusions can include medieval societies, magical worlds, the cowboy era, the Ice Age, and the Neanderthal era. They should appear mainly in the middle and late game so the opening has time to establish a strong steampunk identity before reality begins to fracture.
+The rifts belong to **persistent meta-progression across many runs**, not to the normal early-to-late structure of one run. A new player cannot reach rift content during their first part of the game. The steampunk phase can last for many attempts while the player defeats bosses, unlocks characters and systems, and advances their profile. Only after later milestones are met will rifts and their eras become available in future runs.
 
-The player enters a changing dungeon, fights enemies in sealed rooms, collects strange relics, creates powerful item combinations, defeats a boss, and either escapes stronger or dies and begins a new run.
+Those later intrusions can include medieval societies, magical worlds, the cowboy era, the Ice Age, and the Neanderthal era. This lets players understand the original steampunk world before persistent progression begins to fracture it.
+
+During each run, the player enters a changing dungeon, fights enemies in sealed rooms, collects strange relics, creates powerful item combinations, defeats a boss, and either escapes stronger or dies and begins a new run.
 
 ### Design pillars
 
@@ -23,7 +25,7 @@ The player enters a changing dungeon, fights enemies in sealed rooms, collects s
 
 ## 2. Signature concept: temporal rifts
 
-The world's defining idea is **temporal fracture**. The adventure starts with steam engines, brass machinery, soot, pressure weapons, and industrial cities. Later, rifts make the world increasingly unpredictable by bringing in fragments from other times or realities:
+The world's defining idea is **temporal fracture unlocked through meta-progression**. The player's first phase of the game contains steam engines, brass machinery, soot, pressure weapons, and industrial cities. After sufficient persistent progress across multiple runs, rifts make future runs increasingly unpredictable by bringing in fragments from other times or realities:
 
 - Medieval warriors, castles, and weapons.
 - Magical creatures, artifacts, and impossible environments.
@@ -31,9 +33,16 @@ The world's defining idea is **temporal fracture**. The adventure starts with st
 - Ice Age animals and frozen terrain.
 - Neanderthal-era hunters, tools, and wilderness.
 
-Rifts should do more than change decoration. They can alter rooms, introduce enemies with unfamiliar behavior, and allow cross-era item combinations—for example, a revolver modified by a magical rune or a steam weapon that launches Ice Age shards.
+Rifts should do more than change decoration. Once permanently unlocked, they can alter rooms, introduce enemies with unfamiliar behavior, and allow cross-era item combinations—for example, a revolver modified by a magical rune or a steam weapon that launches Ice Age shards.
 
-Update 0.1 will focus on making the steampunk foundation fun. It may include subtle visual foreshadowing or one small unstable rift, but full historical eras are intentionally reserved for later updates.
+Update 0.1 will focus entirely on making the steampunk foundation fun. It will not contain a reachable rift. Environmental details may eventually foreshadow that something is wrong, but players must earn access to actual rifts through later meta-progression.
+
+### Two separate progression layers
+
+- **Run progression:** temporary rooms, items, upgrades, and power gained between starting and ending one attempt.
+- **Meta-progression:** persistent boss victories, characters, systems, and world phases unlocked across many attempts.
+
+Rift access belongs only to meta-progression. The exact requirement is not locked yet; a later planning stage can choose boss milestones, broader unlock requirements, accumulated play, or a combination. Boss milestones are recommended because they make the first rift feel earned, while an optional fallback can prevent players from becoming permanently stuck.
 
 An optional supporting combat idea is **Refraction**, where some projectiles split, reflect, or transform. This is not yet locked in as the game's main mechanic; the temporal rifts are the core identity.
 

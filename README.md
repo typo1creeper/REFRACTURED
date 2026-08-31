@@ -2,7 +2,7 @@
 
 A fast-paced, room-based pixel-art action roguelite being developed with Godot 4.7.
 
-REFRACTURED begins in a steampunk world of brass machinery, steam, pressure weapons, and industry. Later in the game, unstable rifts pull creatures, equipment, and pieces of environments from other times and realities—including medieval and magical worlds, the cowboy era, the Ice Age, and the Neanderthal era.
+REFRACTURED begins in a steampunk world of brass machinery, steam, pressure weapons, and industry. After enough persistent progress across many runs, unstable rifts can be unlocked that pull creatures, equipment, and pieces of environments from other times and realities—including medieval and magical worlds, the cowboy era, the Ice Age, and the Neanderthal era. Rift content is not reachable during a new player's early game.
 
 ## Development status
 
