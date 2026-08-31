@@ -1,0 +1,202 @@
+# REFRACTURED — Update 0.1 Plan
+
+**Working title:** The First Spark  
+**Stage:** 1 — Suggesting and thinking  
+**Engine:** Godot 4.7  
+**Targets:** Windows/Linux initially, with mobile-ready controls and UI
+
+## 1. The game identity
+
+REFRACTURED is a fast room-based action roguelite set in a fractured world where medieval kingdoms, unstable magic, and steam-powered technology have collided.
+
+The player enters a changing dungeon, fights enemies in sealed rooms, collects strange relics, creates powerful item combinations, defeats a boss, and either escapes stronger or dies and begins a new run.
+
+### Design pillars
+
+1. **Responsive combat** — movement, aiming, shooting, dodging, and taking damage must feel immediate.
+2. **Build-changing relics** — upgrades should alter how attacks behave, not merely add small percentages.
+3. **Short, replayable runs** — minimal downtime and quick restarts.
+4. **Readable pixel art** — clear silhouettes and effects even during chaotic fights.
+5. **A distinct identity** — inspiration from room-based roguelites without copying their characters, rooms, items, or story.
+
+## 2. Signature mechanic: Refraction
+
+The first unique mechanic should be **Refraction**. Certain attacks and objects interact with arcane crystal energy:
+
+- Projectiles can split into weaker rays.
+- Elements can change after passing through a prism.
+- Reflected attacks can gain damage or special effects.
+- Later relic combinations can create chains, ricochets, beams, explosions, or orbiting fragments.
+
+Update 0.1 will establish the underlying projectile modifier system, but begin with only one visible refraction upgrade. This keeps the first build achievable while preparing the code for unusual future combinations.
+
+## 3. Update 0.1 scope — playable vertical slice
+
+The first build should prove that the basic gameplay is fun before adding a large amount of content.
+
+### Player
+
+- Eight-direction movement with acceleration and deceleration.
+- Aim independently using mouse, controller right stick, or mobile aiming control.
+- Fire a basic **Aether Pistol**.
+- Short dodge/dash with cooldown and brief invulnerability.
+- Health, damage response, knockback, death, and restart.
+- One playable character: temporary name **The Artificer**.
+
+### Combat
+
+- Reusable projectile system.
+- Fire rate, projectile speed, damage, lifetime, spread, piercing, ricochet, and split-projectile properties.
+- Enemy contact damage.
+- Hit flash, impact particles, camera shake, and short hit-stop where appropriate.
+- Collision layers configured consistently from the beginning.
+
+### Enemies
+
+Three simple enemies with distinct behavior:
+
+1. **Clockwork Mite** — pursues and damages by contact.
+2. **Cinder Turret** — remains at range and fires aimed shots.
+3. **Boiler Brute** — slow, durable enemy that performs a telegraphed charge.
+
+### Room and run loop
+
+- One combat room with walls and obstacles.
+- Doors lock when combat begins and open after all enemies are defeated.
+- Several enemy waves or encounters.
+- A simple run timer and room counter.
+- Death screen and immediate restart.
+- A small test dungeon can be added after the single-room loop is stable.
+
+### First upgrade selection
+
+After clearing an encounter, choose one of three upgrades. Initial upgrade pool:
+
+- **Split Lens** — shots split after striking an enemy.
+- **Overwound Spring** — higher fire rate with slightly wider spread.
+- **Piercing Needle** — projectiles pass through an additional enemy.
+- **Compressed Aether** — more damage but slower projectiles.
+- **Mercury Boots** — faster movement and shorter dash cooldown.
+- **Brass Heart** — gain maximum health and heal.
+
+The upgrade system will be data-driven so future relics can be added without rewriting the player controller.
+
+### Interface
+
+- Main menu with Play, Settings, and Quit.
+- Health display.
+- Dash cooldown indicator.
+- Current scrap and room count.
+- Pause menu.
+- Upgrade selection screen.
+- Death/results screen.
+- Keyboard/mouse and controller button prompts.
+- Mobile controls designed to be enabled by platform or setting.
+
+### Audio and visuals
+
+- Original generated placeholder pixel graphics with consistent proportions and palette.
+- Placeholder sound effects only if suitable assets can be legally created or included.
+- Simple room lighting, particles, muzzle flashes, shadows, and screen transitions.
+- No external copyrighted game assets.
+
+## 4. Recommended technical foundation
+
+### Display
+
+- Internal gameplay resolution: **480 × 270** (16:9).
+- Integer-friendly scaling and nearest-neighbor texture filtering.
+- UI anchors and safe margins suitable for desktop and mobile screens.
+
+### Input actions
+
+- `move_left`, `move_right`, `move_up`, `move_down`
+- `aim_left`, `aim_right`, `aim_up`, `aim_down`
+- `fire`, `dash`, `interact`, `pause`
+
+### Proposed structure
+
+```text
+project.godot
+assets/
+  art/
+  audio/
+  fonts/
+data/
+  enemies/
+  upgrades/
+scenes/
+  actors/
+  combat/
+  rooms/
+  ui/
+scripts/
+  actors/
+  combat/
+  systems/
+  ui/
+tests/
+docs/
+```
+
+### Core systems
+
+- `GameManager` — run state and scene transitions.
+- `RunManager` — run seed, room progression, collected upgrades, and statistics.
+- `AudioManager` — music and sound buses.
+- `SettingsManager` — volume, display, accessibility, and saved options.
+- Resource-based enemy and upgrade definitions.
+- Signals/groups for loose coupling between gameplay systems.
+- Seeded random number generation where practical.
+
+## 5. Quality requirements
+
+Update 0.1 is complete when:
+
+- The project opens without missing-resource or parser errors in Godot 4.7.
+- A complete loop from menu to gameplay to death/restart works.
+- Movement, aiming, firing, and dodging work with keyboard/mouse and controller.
+- The player can fight all three enemy types and select upgrades.
+- At least one upgrade visibly refracts or splits a projectile.
+- UI remains usable at common 16:9 desktop sizes and on a simulated mobile viewport.
+- No known crash or progression-blocking bug remains.
+- Scripts use static typing where it improves safety.
+- The project includes controls and test instructions in the README.
+- A distributable project ZIP is created after Stage 3.
+
+## 6. Explicitly postponed
+
+These are good future features, but including them now would delay the first playable build:
+
+- Procedurally generated multi-floor dungeon.
+- Shops, treasure rooms, secrets, and NPCs.
+- Multiple characters and weapons.
+- Meta-progression and permanent unlocks.
+- Saving an active run.
+- Full soundtrack and final sound design.
+- Online or local multiplayer.
+- Large boss roster.
+- Localization.
+
+## 7. Development order for Stage 2
+
+1. Create and configure the Godot project.
+2. Build player movement, aiming, firing, dash, and camera.
+3. Build reusable health, hurtbox, hitbox, and projectile components.
+4. Add the three enemy behaviors.
+5. Add room combat flow and spawning.
+6. Add data-driven upgrades and the selection screen.
+7. Add menus, HUD, settings, and mobile controls.
+8. Add placeholder art, feedback effects, and audio.
+9. Run automated/static checks and manual gameplay tests.
+
+## 8. Decisions to confirm
+
+Before Stage 2, confirm or change these defaults:
+
+- **Perspective:** top-down, with free 360-degree aiming.
+- **Primary controls:** WASD + mouse, twin-stick controller, and optional twin-stick mobile controls.
+- **First character:** The Artificer using an Aether Pistol.
+- **First build:** one polished combat room and upgrade loop rather than a broad but unfinished dungeon.
+- **Visual tone:** dark industrial environments with bright cyan/magenta/gold magical effects.
+- **Difficulty:** challenging but forgiving enough to learn; quick restart after death.
