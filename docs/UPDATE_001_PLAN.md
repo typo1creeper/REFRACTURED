@@ -56,7 +56,8 @@ The first build should prove that the basic gameplay is fun before adding a larg
 - Aim independently using mouse, controller right stick, or mobile aiming control when the character supports free aiming.
 - Separate inputs for primary attack, innate character ability, and carried active item.
 - Health, damage response, knockback, death, and restart.
-- One fully playable baseline character: temporary name **The Artificer**.
+- One fully playable steam-shooting starter: temporary name **The Boilerhand**.
+- One approachable sword knight and early unlock: temporary name **The Brass Warden**.
 - One velocity-driven sword prototype: temporary name **The Gyreblade**.
 - One isolated tethered-ball physics test, promoted to normal gameplay only after it is stable.
 - A dash is not universal; unusual characters can replace it with their own movement mechanic.
@@ -65,8 +66,8 @@ See [Character and Active Item Design](CHARACTER_SYSTEM.md) for the detailed pro
 
 ### Combat
 
-- Reusable projectile system.
-- Fire rate, projectile speed, damage, lifetime, spread, piercing, ricochet, and split-projectile properties.
+- Reusable projectile, melee-hit, continuous-area, and status-buildup systems.
+- Fire rate, projectile speed, damage, lifetime, spread, piercing, ricochet, split-projectile, melee arc, and damage-over-time properties.
 - Enemy contact damage.
 - Hit flash, impact particles, camera shake, and short hit-stop where appropriate.
 - Collision layers configured consistently from the beginning.
@@ -209,15 +210,16 @@ These are good future features, but including them now would delay the first pla
 ## 7. Development order for Stage 2
 
 1. Create and configure the Godot project.
-2. Build the composed player shell, Artificer kit, aiming, and camera.
-3. Build reusable health, hurtbox, hitbox, projectile, innate-ability, and active-item components.
-4. Prototype the Gyreblade and tethered-ball physics in isolated test rooms.
-5. Build the three enemy behaviors.
-6. Add room combat flow and spawning.
-7. Add data-driven tagged upgrades and the selection screen.
-8. Add menus, HUD, settings, and mobile controls.
-9. Add placeholder art, feedback effects, and audio.
-10. Run automated/static checks and manual gameplay tests.
+2. Build the composed player shell, Boilerhand kit, aiming, and camera.
+3. Build reusable health, hurtbox, hitbox, projectile, melee, status, innate-ability, and active-item components.
+4. Add the Brass Warden using the shared shell and melee components.
+5. Prototype the Gyreblade and tethered-ball physics in isolated test rooms.
+6. Build the three enemy behaviors.
+7. Add room combat flow and spawning.
+8. Add data-driven tagged upgrades and the selection screen.
+9. Add menus, HUD, settings, and mobile controls.
+10. Add placeholder art, feedback effects, and audio.
+11. Run automated/static checks and manual gameplay tests.
 
 ## 8. Decisions to confirm
 
@@ -225,7 +227,7 @@ Before Stage 2, confirm or change these defaults:
 
 - **Perspective:** top-down, with free 360-degree aiming.
 - **Primary controls:** WASD + mouse, twin-stick controller, and optional twin-stick mobile controls.
-- **First character:** The Artificer using an Aether Pistol.
+- **First characters:** The Boilerhand as a steam-shooting starter and the Brass Warden as an approachable sword-based early unlock.
 - **First build:** one polished combat room and upgrade loop rather than a broad but unfinished dungeon.
 - **Visual tone:** a strong brass-and-steel industrial opening; later eras receive distinct palettes and silhouettes when rifts are introduced.
 - **Difficulty:** challenging but forgiving enough to learn; quick restart after death.

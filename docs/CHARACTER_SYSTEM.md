@@ -54,18 +54,35 @@ Physics-driven characters are a major part of REFRACTURED's identity, but their 
 
 ## Initial character concepts
 
-### 1. The Artificer — baseline ranged character
+The roster needs approachable characters alongside its highly experimental ones. A conventional character should be easy to understand, but still possess a recognizable personal mechanic.
 
-**Purpose:** Establishes the steampunk world's normal combat language and gives new players a readable starting point.
+### 1. The Boilerhand — approachable steam shooter
 
-- **Primary:** Aether or pressure pistol.
-- **Passive:** Successful hits build pressure, slightly improving the next few shots; missing or waiting releases pressure.
-- **Active:** Vent stored pressure in a short defensive blast that pushes enemies and projectiles away.
-- **Playstyle:** Precise ranged positioning and pressure management.
+**Purpose:** Establishes the steampunk world's normal combat language and gives new players an immediately readable ranged character.
 
-This character is conventional enough to teach the game, but should still have a mechanic beyond ordinary shooting.
+- **Primary:** A short-to-medium-range Steamcaster that emits a continuous cone of pressurized steam.
+- **Pressure resource:** Firing consumes pressure; pressure rebuilds when the trigger is released. The player learns a simple fire-and-recover rhythm instead of constantly holding the button.
+- **Passive — Scalding Point:** Enemies continuously exposed to steam become scalded and take a burst of damage. The buildup is clearly displayed on the target.
+- **Active — Overpressure:** Immediately consume all stored pressure in a circular blast that damages enemies, destroys or redirects light projectiles, and pushes the character slightly backward.
+- **Playstyle:** Approachable aiming and movement, close-range risk, crowd control, and resource timing.
+- **Upgrade interests:** Cone width, range, pressure capacity, recharge speed, scald effects, knockback, and steam clouds.
 
-### 2. The Gyreblade — velocity-driven sword fighter
+The steam must remain visually readable and cannot hide enemy attacks. This character is the recommended first playable starter. **Boilerhand** is only a working name.
+
+### 2. The Brass Warden — approachable sword knight
+
+**Purpose:** Provides a direct melee character with familiar movement and attacks before players unlock stranger physics-driven kits.
+
+- **Visual identity:** A steampunk knight using riveted armor, a piston-assisted sword, and a compact mechanical guard or shield.
+- **Primary:** A deliberate three-strike sword sequence. The first two attacks reposition slightly; the third produces a wider, heavier finishing arc.
+- **Passive — Boiler Plate:** Facing incoming damage while not attacking raises the guard and reduces frontal damage. Successful guarding builds a small amount of counter pressure.
+- **Active — Piston Riposte:** Enter a brief defensive stance. Blocking an attack triggers a powerful lunging counter; if nothing hits, the ability ends without the counter.
+- **Playstyle:** Simple directional melee, careful spacing, facing, and timing.
+- **Upgrade interests:** Sword reach, combo finishers, guard arc, counter effects, armor, and effects triggered by close-range kills.
+
+This can be an early steampunk character. A true historical medieval knight can later arrive through a meta-progression rift and use a different mechanic, preventing the two characters from becoming palette swaps. **Brass Warden** is only a working name.
+
+### 3. The Gyreblade — velocity-driven sword fighter
 
 **Core mechanic:** A sword orbits/spins according to the character's movement speed and direction.
 
@@ -79,7 +96,7 @@ This character is conventional enough to teach the game, but should still have a
 
 The sword must use controlled physics rather than a purely decorative animation. However, its orbit may use a custom deterministic simulation instead of unrestricted `RigidBody2D` behavior to keep it fair and stable.
 
-### 3. The Ballast — tethered-ball movement character
+### 4. The Ballast — tethered-ball movement character
 
 **Core mechanic:** A heavy ball is physically attached to the character. The ball affects movement and acts as both a weapon and a positional tool.
 
@@ -137,7 +154,7 @@ An upgrade can provide:
 - A specialized transformation for compatible attack tags.
 - A fallback effect when its usual mechanic does not exist.
 
-Example: a projectile-splitting relic could add extra shots to the Artificer, create a smaller second blade for the Gyreblade, and split the Ballast's impact into flying fragments. This prevents exciting items from becoming useless on unusual characters.
+Example: an attack-splitting relic could divide the Boilerhand's steam cone, extend the Brass Warden's finisher into two arcs, create a smaller second blade for the Gyreblade, and split the Ballast's impact into flying fragments. This prevents exciting items from becoming useless on unusual characters.
 
 ## Technical architecture
 
@@ -175,7 +192,8 @@ PlayerShell
 
 To prove the system without building an unmanageable roster:
 
-- Fully playable Artificer.
+- Fully playable Boilerhand starter.
+- Fully playable Brass Warden as an early unlock, if the first character framework is stable.
 - A polished Gyreblade physics prototype, promoted to playable if controls pass testing.
 - A separate Ballast mechanics test room; full integration can follow after tether behavior is stable.
 - Character ability and active-item inputs implemented separately.
