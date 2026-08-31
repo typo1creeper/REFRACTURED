@@ -37,7 +37,7 @@ A character may have only an innate passive, only an innate active, or both. The
 - Active item.
 - Interact/pause.
 
-A dash should not necessarily be universal. It can belong to a particular character or item, while other characters receive movement mechanics that suit their identities. This prevents every character from feeling like the same controller with another weapon.
+A dash is not built into the universal player controller, but it is available through a collectible active item and may also belong to particular characters. Other characters can receive movement mechanics that suit their identities. This prevents every character from feeling like the same controller with another weapon while still letting players find and build around a familiar dash.
 
 ## Physics-character principles
 
@@ -128,9 +128,10 @@ Active items are collectible run items shared by the roster. They are independen
 
 ### First active-item concepts
 
-1. **Emergency Boiler** — releases a damaging steam burst and grants brief movement speed.
-2. **Pocket Magneto** — pulls nearby pickups and lighter enemies, then violently repels them.
-3. **Chronometer Prototype** — briefly slows enemies and hostile projectiles while the player remains at normal speed. It foreshadows later temporal fractures without opening a rift.
+1. **Pneumatic Harness** — dashes in the current movement direction, or the aim direction while standing still. It has a short cooldown or multiple regenerating charges so it functions as dependable mobility rather than a once-per-room escape. The dash can pass through light enemies and hostile projectiles, but not walls.
+2. **Emergency Boiler** — releases a damaging steam burst and grants brief movement speed.
+3. **Pocket Magneto** — pulls nearby pickups and lighter enemies, then violently repels them.
+4. **Chronometer Prototype** — briefly slows enemies and hostile projectiles while the player remains at normal speed. It foreshadows later temporal fractures without opening a rift.
 
 ## Upgrade compatibility
 
@@ -197,7 +198,7 @@ To prove the system without building an unmanageable roster:
 - A polished Gyreblade physics prototype, promoted to playable if controls pass testing.
 - A separate Ballast mechanics test room; full integration can follow after tether behavior is stable.
 - Character ability and active-item inputs implemented separately.
-- Three active items.
+- Four active items, including the Pneumatic Harness dash item.
 - Upgrade tags and at least one character-specific fallback/transformation.
 
 This creates the architecture for many original characters while preventing the first update from becoming a collection of unfinished experiments.

@@ -60,7 +60,7 @@ The first build should prove that the basic gameplay is fun before adding a larg
 - One approachable sword knight and early unlock: temporary name **The Brass Warden**.
 - One velocity-driven sword prototype: temporary name **The Gyreblade**.
 - One isolated tethered-ball physics test, promoted to normal gameplay only after it is stable.
-- A dash is not universal; unusual characters can replace it with their own movement mechanic.
+- A dash is not part of the universal controller, but a collectible active item provides a dependable dash; unusual characters may also have their own mobility mechanics.
 
 See [Character and Active Item Design](CHARACTER_SYSTEM.md) for the detailed proposal.
 
@@ -106,6 +106,7 @@ The upgrade system will be data-driven so future relics can be added without rew
 
 Every character has a separate slot for collectible active items, even when that character also has an innate active ability. The first proposed items are:
 
+- **Pneumatic Harness** — dash using a short cooldown or regenerating charges.
 - **Emergency Boiler** — steam burst and brief movement boost.
 - **Pocket Magneto** — pull, then repel nearby pickups and light enemies.
 - **Chronometer Prototype** — briefly slow enemies and hostile projectiles.
