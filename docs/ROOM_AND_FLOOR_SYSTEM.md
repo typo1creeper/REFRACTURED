@@ -77,7 +77,7 @@ This gives roughly 8–10 possible rooms, but the critical route to the boss rem
 
 ### Shop
 
-- Contains items, healing, or utilities purchased using run currency.
+- Contains items, equipment repair, or utilities purchased using run currency.
 - Normally appears once per floor.
 - Must be reachable before the boss.
 - Floor 1 should provide enough currency opportunities for at least one realistic purchase.

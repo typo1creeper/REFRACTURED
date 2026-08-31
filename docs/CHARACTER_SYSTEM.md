@@ -15,7 +15,7 @@ A new character should significantly alter at least two of these areas:
 - Room interaction.
 - Upgrade priorities and item combinations.
 
-Small health, speed, or damage differences can support an identity, but cannot be the identity by themselves.
+Small integrity, speed, or damage differences can support an identity, but cannot be the identity by themselves.
 
 ## Every character's kit
 
@@ -166,7 +166,7 @@ Suggested composition:
 ```text
 PlayerShell
 ├── CharacterMotor or custom physics motor
-├── HealthComponent
+├── IntegrityComponent
 ├── CharacterKit
 │   ├── PrimaryAction
 │   ├── PassiveAbility (optional)

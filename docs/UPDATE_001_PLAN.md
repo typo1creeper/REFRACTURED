@@ -55,7 +55,7 @@ The first build should prove that the basic gameplay is fun before adding a larg
 - Eight-direction input, with the actual movement model determined by the selected character.
 - Aim independently using mouse, controller right stick, or mobile aiming control when the character supports free aiming.
 - Separate inputs for primary attack, innate character ability, and carried active item.
-- Health, damage response, knockback, death, and restart.
+- Character-specific equipment integrity, armor-damage response, knockback, equipment failure, and restart.
 - One fully playable steam-shooting starter: temporary name **The Boilerhand**.
 - One approachable sword knight and early unlock: temporary name **The Brass Warden**.
 - One velocity-driven sword prototype: temporary name **The Gyreblade**.
@@ -91,7 +91,7 @@ Three simple enemies with distinct behavior:
 - Persistent per-run state for pickups, shop purchases, challenges, and revealed secrets.
 - A minimap showing discovered rooms while preserving secret-room concealment.
 - A simple run timer and room counter.
-- Death screen and immediate restart.
+- Equipment-failure/results screen and immediate restart.
 - Direct successful runs target roughly 1–2 minutes; thorough exploration can approach 5 minutes.
 
 See [Room and Floor System](ROOM_AND_FLOOR_SYSTEM.md) for generation rules, room contracts, backtracking behavior, and testing requirements.
@@ -105,7 +105,7 @@ After clearing an encounter, choose one of three upgrades. Initial upgrade pool:
 - **Piercing Needle** — projectiles pass through an additional enemy.
 - **Compressed Aether** — more damage but slower projectiles.
 - **Mercury Boots** — faster movement and shorter dash cooldown.
-- **Brass Heart** — gain maximum health and heal.
+- **Reinforced Plating** — gain maximum equipment integrity and repair the new segment.
 
 The upgrade system will be data-driven so future relics can be added without rewriting the player controller. Upgrade tags and fallback transformations will keep unusual characters compatible with the item pool.
 
@@ -118,15 +118,26 @@ Every character has a separate slot for collectible active items, even when that
 - **Pocket Magneto** — pull, then repel nearby pickups and light enemies.
 - **Chronometer Prototype** — briefly slow enemies and hostile projectiles.
 
+### Equipment integrity and repair
+
+- Characters lose equipment integrity rather than biological health.
+- Full and half integrity segments, character-specific maximums, and temporary overfixed protection.
+- Original industrial repair stations with half-to-four-unit capacity shown by illuminated bulbs.
+- Standard stations restore normal integrity; Overfix stations add disposable protection beyond the normal maximum.
+- Shop and post-boss station placements, with remaining capacity preserved during backtracking.
+- Original machine silhouettes and branding rather than copying the referenced GENT station design.
+
+See [Equipment Integrity and Repair System](HEALTH_AND_REPAIR_SYSTEM.md) for the complete proposal.
+
 ### Interface
 
 - Main menu with Play, Settings, and Quit.
-- Health display.
+- Equipment-integrity display with full, half, and temporary overfixed segments.
 - Dash cooldown indicator.
 - Current scrap and room count.
 - Pause menu.
 - Upgrade selection screen.
-- Death/results screen.
+- Equipment-failure/results screen.
 - Keyboard/mouse and controller button prompts.
 - Mobile controls designed to be enabled by platform or setting.
 
@@ -191,7 +202,7 @@ docs/
 Update 0.1 is complete when:
 
 - The project opens without missing-resource or parser errors in Godot 4.7.
-- A complete loop from menu to gameplay to death/restart works.
+- A complete loop from menu to gameplay to equipment failure/restart works.
 - Movement, aiming, primary attacks, innate abilities, and active items work with keyboard/mouse and controller.
 - The player can fight all three enemy types and select upgrades.
 - Generated floors are connected, reproducible by seed, obey mandatory special-room rules, and support backtracking without resetting cleared rooms.
@@ -221,7 +232,7 @@ These are good future features, but including them now would delay the first pla
 
 1. Create and configure the Godot project.
 2. Build the composed player shell, Boilerhand kit, aiming, and camera.
-3. Build reusable health, hurtbox, hitbox, projectile, melee, status, innate-ability, and active-item components.
+3. Build reusable integrity, hurtbox, hitbox, projectile, melee, status, innate-ability, and active-item components.
 4. Add the Brass Warden using the shared shell and melee components.
 5. Prototype the Gyreblade and tethered-ball physics in isolated test rooms.
 6. Build the three enemy behaviors.
@@ -240,4 +251,4 @@ Before Stage 2, confirm or change these defaults:
 - **First characters:** The Boilerhand as a steam-shooting starter and the Brass Warden as an approachable sword-based early unlock.
 - **First build:** one polished combat room and upgrade loop rather than a broad but unfinished dungeon.
 - **Visual tone:** a strong brass-and-steel industrial opening; later eras receive distinct palettes and silhouettes when rifts are introduced.
-- **Difficulty:** challenging but forgiving enough to learn; quick restart after death.
+- **Difficulty:** challenging but forgiving enough to learn; quick restart after equipment failure.
