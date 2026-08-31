@@ -6,7 +6,7 @@
 
 The completed game should support many floors and make runs of roughly **40 minutes** easy to reach. Floors will be developed one at a time: first make Floor 1 polished and replayable, then use its stable systems to create Floor 2, and continue expanding.
 
-Update 0.1 is intentionally much shorter:
+Update 0.1 is intentionally much shorter and uses the first **Factory Uprising** concept: a warm brass factory filled with insane robots and telegraphed steam hazards. Detailed theme, enemy, and boss behavior is defined in [Floor 1: Factory Uprising](FLOOR_01_DESIGN.md).
 
 - Normal successful run: approximately **1–2 minutes** for a direct, skilled clear.
 - Thorough run: up to approximately **5 minutes** when checking branches, searching for a secret, shopping, and attempting the challenge room.

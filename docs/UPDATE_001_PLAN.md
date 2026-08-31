@@ -73,13 +73,19 @@ See [Character and Active Item Design](CHARACTER_SYSTEM.md) for the detailed pro
 - Hit flash, impact particles, camera shake, and short hit-stop where appropriate.
 - Collision layers configured consistently from the beginning.
 
-### Enemies
+### Floor 1 theme, enemies, and boss
 
-Three simple enemies with distinct behavior:
+A brass-and-iron factory has become lethal after its robots went insane. Warm yellow/orange industrial lighting, abandoned materials and tools, exposed machinery, and telegraphed hot-steam vents define the floor.
 
-1. **Clockwork Mite** — pursues and damages by contact.
-2. **Cinder Turret** — remains at range and fires aimed shots.
-3. **Boiler Brute** — slow, durable enemy that performs a telegraphed charge.
+Three enemies teach the boss's major attack families:
+
+1. **Delivery Walker** — a half-bodied pipe-and-steam delivery robot that pursues, telegraphs a pressure dash, and has a punishable recovery.
+2. **Hammer Robot** — a hammer head with legs that winds up like a baseball batter and launches oversized nails.
+3. **Welder Robot** — a slow heavy machine that lowers its mask and commits to a welding-flame sweep or burning lane.
+
+The **Robot Engineer** boss fights in a cluttered workshop using readable versions of all three attack families. In the second phase, the engineer summons a controlled number of robots. On defeat, the engineer surrenders before the malfunctioning creations turn on their maker. The run awards an item, and the first victory permanently adds a framed display of the engineer's main hammer to the lobby.
+
+See [Floor 1: Factory Uprising](FLOOR_01_DESIGN.md) for visuals, encounter teaching order, telegraph rules, boss phases, and art requirements.
 
 ### Room and run loop
 
@@ -147,7 +153,7 @@ See [Equipment Integrity and Repair System](HEALTH_AND_REPAIR_SYSTEM.md) for the
 
 - Original generated placeholder pixel graphics with consistent proportions and palette.
 - Placeholder sound effects only if suitable assets can be legally created or included.
-- Simple room lighting, particles, muzzle flashes, shadows, and screen transitions.
+- Warm yellow/orange factory lighting, brass materials, cool readable shadows, steam, sparks, welding effects, impact particles, and screen transitions.
 - No external copyrighted game assets.
 
 ## 4. Recommended technical foundation
@@ -162,7 +168,7 @@ See [Equipment Integrity and Repair System](HEALTH_AND_REPAIR_SYSTEM.md) for the
 
 - `move_left`, `move_right`, `move_up`, `move_down`
 - `aim_left`, `aim_right`, `aim_up`, `aim_down`
-- `fire`, `dash`, `interact`, `pause`
+- `primary_attack`, `character_ability`, `active_item`, `interact`, `pause`
 
 ### Proposed structure
 
@@ -218,7 +224,8 @@ Update 0.1 is complete when:
 - The project opens without missing-resource or parser errors in Godot 4.7.
 - A complete loop from menu to gameplay to equipment failure/restart works.
 - Movement, aiming, primary attacks, innate abilities, and active items work with keyboard/mouse and controller.
-- The player can fight all three enemy types and select upgrades.
+- The player can fight all three enemy types, read every telegraph, avoid steam hazards, defeat the Robot Engineer's two phases, receive the boss item, and select upgrades.
+- The first boss victory permanently adds the framed hammer trophy to the lobby.
 - Generated floors are connected, reproducible by seed, obey mandatory special-room rules, and support backtracking without resetting cleared rooms.
 - Failed and victorious runs award and safely save persistent currency; the Boilerhand can be purchased permanently while the Brass Warden is always available.
 - Automated generation checks pass across thousands of seeds without an unreachable room or unbounded retry.
