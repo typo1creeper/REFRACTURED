@@ -38,7 +38,7 @@ func _draw() -> void:
 		draw_rect(Rect2(8, 28, 88, 4), Color("292326"), true)
 		draw_rect(Rect2(8, 28, 88 * player.pressure / 100.0, 4), Color("dce3d8"), true)
 	# Active item.
-	var active := ItemDB.active(player.active_item)
+	var active: Dictionary = ItemDB.active(player.active_item)
 	draw_rect(Rect2(381, 7, 91, 27), Color(0.08, 0.07, 0.08, 0.86), true)
 	draw_circle(Vector2(394, 20), 7, active.color)
 	draw_string(

@@ -42,7 +42,7 @@ func setup(owner_world, kind: String, at: Vector2) -> void:
 func _physics_process(delta: float) -> void:
 	if dead or not is_instance_valid(player):
 		return
-	var scaled := delta * world.hostile_time_scale
+	var scaled: float = delta * float(world.hostile_time_scale)
 	state_time -= scaled
 	action_cooldown -= scaled
 	contact_cooldown -= delta
@@ -160,7 +160,7 @@ func process_boss(delta: float) -> void:
 		velocity = global_position.direction_to(player.global_position) * 30.0 * move_scale
 		if action_cooldown <= 0.0:
 			var distance := global_position.distance_to(player.global_position)
-			var pick := world.rng.randi_range(0, 2)
+			var pick: int = int(world.rng.randi_range(0, 2))
 			if distance < 75.0:
 				pick = 2
 			if pick == 0:

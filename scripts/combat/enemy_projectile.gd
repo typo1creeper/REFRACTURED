@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 		if embedded <= 0.0:
 			queue_free()
 		return
-	var scaled := delta * world.hostile_time_scale
+	var scaled: float = delta * float(world.hostile_time_scale)
 	global_position += direction * speed * scaled
 	lifetime -= scaled
 	if global_position.distance_to(world.player.global_position) < 10.0:

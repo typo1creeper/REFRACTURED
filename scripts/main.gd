@@ -270,7 +270,7 @@ func _on_run_ended(won: bool, stats: Dictionary) -> void:
 	if is_instance_valid(world):
 		world.queue_free()
 	world = null
-	var award := ProfileManager.award_run(
+	var award: int = ProfileManager.award_run(
 		won, int(stats.rooms), float(stats.boss_progress), int(stats.time_ms)
 	)
 	result_data = stats.duplicate()

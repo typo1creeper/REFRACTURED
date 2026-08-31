@@ -87,7 +87,7 @@ func interact() -> void:
 			consumed = true
 		"active":
 			var active := ItemDB.active(item_id)
-			var previous := world.player.equip_active(item_id, active_saved_charge)
+			var previous: Dictionary = world.player.equip_active(item_id, active_saved_charge)
 			item_id = previous.id
 			active_saved_charge = previous.charge
 			world.show_message("%s — %s" % [active.name.to_upper(), active.desc], active.color)

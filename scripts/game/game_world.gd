@@ -13,7 +13,7 @@ const HUDScript := preload("res://scripts/ui/hud.gd")
 const ItemDB := preload("res://scripts/data/item_database.gd")
 
 const ROOM_RECT := Rect2(25, 25, 430, 220)
-const DIRECTIONS := [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]
+const DIRECTIONS: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]
 
 var character_id := "brass_warden"
 var rng := RandomNumberGenerator.new()
@@ -164,15 +164,15 @@ func _draw() -> void:
 
 func draw_wall(direction: Vector2i) -> void:
 	var room: Dictionary = rooms[current_coord]
-	var neighbor_coord := current_coord + direction
-	var has_neighbor := rooms.has(neighbor_coord)
+	var neighbor_coord: Vector2i = current_coord + direction
+	var has_neighbor: bool = rooms.has(neighbor_coord)
 	var neighbor: Dictionary = rooms.get(neighbor_coord, {})
-	var secret_hidden := (
+	var secret_hidden: bool = (
 		has_neighbor
-		and neighbor.get("type", "") == "secret"
-		and not neighbor.get("revealed", false)
+		and str(neighbor.get("type", "")) == "secret"
+		and not bool(neighbor.get("revealed", false))
 	)
-	var open := has_neighbor and not secret_hidden and bool(room.cleared)
+	var open: bool = has_neighbor and not secret_hidden and bool(room.cleared)
 	var wall_color := Color("7b522e")
 	var door_color := Color("181719") if open else Color("4d3426")
 	if direction == Vector2i.UP or direction == Vector2i.DOWN:
@@ -212,12 +212,12 @@ func generate_floor() -> void:
 			Vector2i(1, 1),
 			Vector2i(2, 1)
 		]
-	var distances := graph_distances(cells)
-	var boss_coord := cells[1]
-	for cell in cells:
+	var distances: Dictionary = graph_distances(cells)
+	var boss_coord: Vector2i = cells[1]
+	for cell: Vector2i in cells:
 		if int(distances.get(cell, 0)) > int(distances.get(boss_coord, 0)):
 			boss_coord = cell
-	var available := cells.duplicate()
+	var available: Array[Vector2i] = cells.duplicate()
 	available.erase(Vector2i.ZERO)
 	available.erase(boss_coord)
 	# Seeded Fisher-Yates keeps floor generation reproducible.
@@ -230,13 +230,13 @@ func generate_floor() -> void:
 	var assignments: Dictionary = {Vector2i.ZERO: "start", boss_coord: "boss"}
 	for i in mini(available.size(), special_types.size()):
 		assignments[available[i]] = special_types[i]
-	for cell in cells:
+	for cell: Vector2i in cells:
 		rooms[cell] = make_room(str(assignments.get(cell, "regular")), cell)
 	# Secret must touch at least two existing rooms.
 	var candidates: Array[Vector2i] = []
-	for cell in cells:
-		for direction in DIRECTIONS:
-			var candidate := cell + direction
+	for cell: Vector2i in cells:
+		for direction: Vector2i in DIRECTIONS:
+			var candidate: Vector2i = cell + direction
 			if rooms.has(candidate) or candidates.has(candidate):
 				continue
 			var adjacent := 0
@@ -246,7 +246,7 @@ func generate_floor() -> void:
 			if adjacent >= 2:
 				candidates.append(candidate)
 	if not candidates.is_empty():
-		var secret := candidates[rng.randi_range(0, candidates.size() - 1)]
+		var secret: Vector2i = candidates[rng.randi_range(0, candidates.size() - 1)]
 		rooms[secret] = make_room("secret", secret)
 
 
@@ -267,12 +267,12 @@ func graph_distances(cells: Array[Vector2i]) -> Dictionary:
 	var distances := {Vector2i.ZERO: 0}
 	var queue: Array[Vector2i] = [Vector2i.ZERO]
 	while not queue.is_empty():
-		var current := queue.pop_front()
-		for direction in DIRECTIONS:
-			var next := current + direction
-			if cells.has(next) and not distances.has(next):
-				distances[next] = int(distances[current]) + 1
-				queue.append(next)
+		var current: Vector2i = queue.pop_front()
+		for direction: Vector2i in DIRECTIONS:
+			var next_coord: Vector2i = current + direction
+			if cells.has(next_coord) and not distances.has(next_coord):
+				distances[next_coord] = int(distances[current]) + 1
+				queue.append(next_coord)
 	return distances
 
 
@@ -352,14 +352,14 @@ func spawn_vents(count: int) -> void:
 		var pos := Vector2(rng.randf_range(100, 380), rng.randf_range(80, 205))
 		if pos.distance_to(player.global_position) < 65:
 			pos += Vector2(85, 0)
-		var vent := VentScript.new()
+		var vent: SteamVent = VentScript.new()
 		add_child(vent)
 		vent.setup(self, pos)
 		hazards.append(vent)
 
 
 func spawn_enemy(kind: String, at: Vector2) -> FactoryEnemy:
-	var enemy := EnemyScript.new()
+	var enemy: FactoryEnemy = EnemyScript.new()
 	add_child(enemy)
 	enemy.setup(self, kind, at)
 	enemies.append(enemy)
@@ -367,7 +367,7 @@ func spawn_enemy(kind: String, at: Vector2) -> FactoryEnemy:
 
 
 func spawn_interactable(kind: String, at: Vector2, options := {}) -> FactoryInteractable:
-	var object := InteractableScript.new()
+	var object: FactoryInteractable = InteractableScript.new()
 	add_child(object)
 	object.setup(self, at, kind, options)
 	interactables.append(object)
@@ -377,14 +377,14 @@ func spawn_interactable(kind: String, at: Vector2, options := {}) -> FactoryInte
 func spawn_enemy_projectile(
 	at: Vector2, direction: Vector2, speed: float, damage: int, kind: String
 ) -> void:
-	var projectile := ProjectileScript.new()
+	var projectile: EnemyProjectile = ProjectileScript.new()
 	add_child(projectile)
 	projectile.setup(self, at, direction, speed, damage, kind)
 	projectiles.append(projectile)
 
 
 func resolve_player_position(body: RefracturedPlayer) -> void:
-	var p := body.global_position
+	var p: Vector2 = body.global_position
 	var direction := Vector2i.ZERO
 	if p.x < ROOM_RECT.position.x:
 		direction = Vector2i.LEFT
@@ -396,10 +396,10 @@ func resolve_player_position(body: RefracturedPlayer) -> void:
 		direction = Vector2i.DOWN
 	if direction == Vector2i.ZERO:
 		return
-	var in_gap := absf(p.y - 135.0) < 24.0 if direction.x != 0 else absf(p.x - 240.0) < 26.0
-	var target := current_coord + direction
+	var in_gap: bool = absf(p.y - 135.0) < 24.0 if direction.x != 0 else absf(p.x - 240.0) < 26.0
+	var target: Vector2i = current_coord + direction
 	var room: Dictionary = rooms[current_coord]
-	var can_enter := rooms.has(target) and bool(room.cleared) and in_gap
+	var can_enter: bool = rooms.has(target) and bool(room.cleared) and in_gap
 	if can_enter:
 		var target_room: Dictionary = rooms[target]
 		can_enter = target_room.type != "secret" or bool(target_room.revealed)
@@ -462,7 +462,7 @@ func damage_enemies_area(
 func spawn_delayed_arc(
 	origin: Vector2, direction: Vector2, range: float, arc: float, damage: float, delay: float
 ) -> void:
-	var timer := get_tree().create_timer(delay)
+	var timer: SceneTreeTimer = get_tree().create_timer(delay)
 	timer.timeout.connect(
 		func():
 			if is_instance_valid(self):
@@ -607,7 +607,7 @@ func try_reveal_secret() -> void:
 		near_direction = Vector2i.DOWN
 	if near_direction == Vector2i.ZERO:
 		return
-	var target := current_coord + near_direction
+	var target: Vector2i = current_coord + near_direction
 	if rooms.has(target) and rooms[target].type == "secret" and not rooms[target].revealed:
 		var secret: Dictionary = rooms[target]
 		secret.revealed = true
@@ -636,8 +636,8 @@ func current_prompt() -> String:
 			or player.global_position.y > 222
 		)
 		if near_wall:
-			for direction in DIRECTIONS:
-				var target := current_coord + direction
+			for direction: Vector2i in DIRECTIONS:
+				var target: Vector2i = current_coord + direction
 				if (
 					rooms.has(target)
 					and rooms[target].type == "secret"
@@ -676,7 +676,7 @@ func save_current_objects() -> void:
 
 func restore_objects(saved: Array) -> void:
 	for data: Dictionary in saved:
-		var object := spawn_interactable(data.kind, data.position, data)
+		var object: FactoryInteractable = spawn_interactable(data.kind, data.position, data)
 		object.consumed = data.consumed
 		object.active_saved_charge = data.active_saved_charge
 
