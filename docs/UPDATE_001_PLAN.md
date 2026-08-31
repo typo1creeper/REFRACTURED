@@ -50,14 +50,18 @@ An optional supporting combat idea is **Refraction**, where some projectiles spl
 
 The first build should prove that the basic gameplay is fun before adding a large amount of content.
 
-### Player
+### Player and character identity
 
-- Eight-direction movement with acceleration and deceleration.
-- Aim independently using mouse, controller right stick, or mobile aiming control.
-- Fire a basic **Aether Pistol**.
-- Short dodge/dash with cooldown and brief invulnerability.
+- Eight-direction input, with the actual movement model determined by the selected character.
+- Aim independently using mouse, controller right stick, or mobile aiming control when the character supports free aiming.
+- Separate inputs for primary attack, innate character ability, and carried active item.
 - Health, damage response, knockback, death, and restart.
-- One playable character: temporary name **The Artificer**.
+- One fully playable baseline character: temporary name **The Artificer**.
+- One velocity-driven sword prototype: temporary name **The Gyreblade**.
+- One isolated tethered-ball physics test, promoted to normal gameplay only after it is stable.
+- A dash is not universal; unusual characters can replace it with their own movement mechanic.
+
+See [Character and Active Item Design](CHARACTER_SYSTEM.md) for the detailed proposal.
 
 ### Combat
 
@@ -95,7 +99,15 @@ After clearing an encounter, choose one of three upgrades. Initial upgrade pool:
 - **Mercury Boots** — faster movement and shorter dash cooldown.
 - **Brass Heart** — gain maximum health and heal.
 
-The upgrade system will be data-driven so future relics can be added without rewriting the player controller.
+The upgrade system will be data-driven so future relics can be added without rewriting the player controller. Upgrade tags and fallback transformations will keep unusual characters compatible with the item pool.
+
+### Active items
+
+Every character has a separate slot for collectible active items, even when that character also has an innate active ability. The first proposed items are:
+
+- **Emergency Boiler** — steam burst and brief movement boost.
+- **Pocket Magneto** — pull, then repel nearby pickups and light enemies.
+- **Chronometer Prototype** — briefly slow enemies and hostile projectiles.
 
 ### Interface
 
@@ -171,7 +183,7 @@ Update 0.1 is complete when:
 
 - The project opens without missing-resource or parser errors in Godot 4.7.
 - A complete loop from menu to gameplay to death/restart works.
-- Movement, aiming, firing, and dodging work with keyboard/mouse and controller.
+- Movement, aiming, primary attacks, innate abilities, and active items work with keyboard/mouse and controller.
 - The player can fight all three enemy types and select upgrades.
 - At least one upgrade visibly changes projectile behavior rather than only changing a number.
 - UI remains usable at common 16:9 desktop sizes and on a simulated mobile viewport.
@@ -186,7 +198,7 @@ These are good future features, but including them now would delay the first pla
 
 - Procedurally generated multi-floor dungeon.
 - Shops, treasure rooms, secrets, and NPCs.
-- Multiple characters and weapons.
+- A large character and weapon roster beyond the initial character and physics prototypes.
 - Meta-progression and permanent unlocks.
 - Saving an active run.
 - Full soundtrack and final sound design.
@@ -197,14 +209,15 @@ These are good future features, but including them now would delay the first pla
 ## 7. Development order for Stage 2
 
 1. Create and configure the Godot project.
-2. Build player movement, aiming, firing, dash, and camera.
-3. Build reusable health, hurtbox, hitbox, and projectile components.
-4. Add the three enemy behaviors.
-5. Add room combat flow and spawning.
-6. Add data-driven upgrades and the selection screen.
-7. Add menus, HUD, settings, and mobile controls.
-8. Add placeholder art, feedback effects, and audio.
-9. Run automated/static checks and manual gameplay tests.
+2. Build the composed player shell, Artificer kit, aiming, and camera.
+3. Build reusable health, hurtbox, hitbox, projectile, innate-ability, and active-item components.
+4. Prototype the Gyreblade and tethered-ball physics in isolated test rooms.
+5. Build the three enemy behaviors.
+6. Add room combat flow and spawning.
+7. Add data-driven tagged upgrades and the selection screen.
+8. Add menus, HUD, settings, and mobile controls.
+9. Add placeholder art, feedback effects, and audio.
+10. Run automated/static checks and manual gameplay tests.
 
 ## 8. Decisions to confirm
 
