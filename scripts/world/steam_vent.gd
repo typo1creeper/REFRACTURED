@@ -42,10 +42,10 @@ func _physics_process(delta: float) -> void:
 func apply_damage() -> void:
 	if in_steam(world.player.global_position):
 		world.player.take_damage(1, global_position, "hazard")
-	for enemy in world.enemies:
+	for enemy: FactoryEnemy in world.enemies:
 		if not is_instance_valid(enemy) or enemy.dead:
 			continue
-		var key := enemy.get_instance_id()
+		var key: int = enemy.get_instance_id()
 		if not hit_ids.has(key) and in_steam(enemy.global_position):
 			hit_ids[key] = true
 			enemy.take_damage(1.4, null, global_position.direction_to(enemy.global_position) * 35.0)
