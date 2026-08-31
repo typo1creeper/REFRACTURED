@@ -1,12 +1,12 @@
-# REFRACTURED — Floor 1: Factory Uprising
+# REFRACTURED — Floor 1: The Factory
 
-**Status:** Stage 1 concept approved from the art/design direction; names and numeric balance are working values.
+**Status:** Stage 1 concept approved; numeric balance remains adjustable.
 
 ## Premise
 
 The first floor begins in what appears to be a normal brass factory. Delivery machines, tool robots, and industrial systems have gone insane and are attacking everyone.
 
-The factory establishes the ordinary steampunk world before any rift content is reachable. Its threat is mechanical and local: malfunctioning or deliberately corrupted robots, hazardous machinery, and the Robot Engineer responsible for the uprising.
+The factory establishes the ordinary steampunk world before any rift content is reachable. The augmented Robot Engineer deliberately turned the robots against the city as part of a plan to seize control of it. The Factory is the starting point of that attempted takeover.
 
 ## Visual direction
 
@@ -43,9 +43,11 @@ Hot steam periodically erupts from floor grates or wall pipes.
 5. Steam becomes damaging only after the telegraph.
 6. A single vent cannot repeatedly damage the player through post-hit invulnerability.
 7. Entry doors and player spawn zones never begin inside an active vent.
-8. Enemies can be immune, affected, or empowered only when their behavior communicates it clearly.
+8. Steam damages enemies as well as the player; the hazard uses faction-neutral damage.
+9. Enemy navigation and spawn logic cannot place enemies into unavoidable repeated vent damage.
+10. Boss-arena vents, if present, cannot trivialize the fight and must be usable deliberately rather than winning accidentally.
 
-Early rooms introduce one inactive or slow vent before combining hazards with harder encounters.
+Early rooms introduce one inactive or slow vent before combining hazards with harder encounters. Players can intentionally lure or knock robots into a vent, turning positioning into an offensive tool.
 
 ## Enemy 1: Delivery Walker
 
@@ -114,7 +116,8 @@ This structure teaches every major boss attack before the boss combines them.
 
 ## Boss: Robot Engineer
 
-**Role:** Floor 1 boss and creator/cause of the robot uprising.  
+**Role:** Floor 1 boss, an augmented person who deliberately made the robots violent to take control of the entire city.
+
 **Arena:** The engineer's cluttered workplace.
 
 ### Arena
@@ -168,13 +171,14 @@ Exact dialogue should be written later and kept short enough not to slow repeate
 
 ## Boss reward and persistent trophy
 
-- The immediate run reward is an item.
+- The immediate run reward is a random item selected from the currently available eligible item pool.
+- The reward roll uses the run's seeded random generator so it is reproducible during debugging.
 - The first victory permanently adds a framed display of the Robot Engineer's main hammer to the lobby.
 - The frame acts as a visible boss trophy and persistent record of progress.
 - Interacting with it can show the boss name, best clear time, or a short description later.
 - This trophy is separate from persistent currency awarded on the results screen.
 
-The exact boss item is still open. It can be a guaranteed unique item or a choice from a boss-item pool once enough content exists.
+The boss does not guarantee one unique signature item; it awards a random eligible item. Separate eligibility or quality rules can be added later if the general item pool creates unfair rewards.
 
 ## Audio direction
 
@@ -211,12 +215,16 @@ Before final sprites are integrated, define for each actor:
 
 Rough sprites or placeholders are enough for initial programming; final animation can replace them without changing the behavior code.
 
+## Confirmed narrative and reward decisions
+
+- Official floor name: **The Factory**.
+- The Robot Engineer is augmented.
+- The engineer deliberately made the robots violent to take control of the whole city.
+- The boss drops a random eligible item.
+- Steam vents damage enemies as well as the player.
+
 ## Decisions still open
 
-- Official Floor 1 name.
-- Why and how the Robot Engineer made the robots insane.
-- Whether the Robot Engineer is human, augmented human, or machine.
 - Exact phase threshold and summon limits.
-- Exact boss reward item.
-- Whether steam vents damage enemies as well as the player.
+- Item-pool eligibility or minimum-quality rules for the random boss reward.
 - Final boss dialogue.

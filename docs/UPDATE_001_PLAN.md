@@ -71,11 +71,11 @@ See [Character and Active Item Design](CHARACTER_SYSTEM.md) for the detailed pro
 - Isaac-like contact damage and approximately one-second post-hit invulnerability, implemented originally and applied consistently to accepted hits.
 - No automatic defense, damage reduction, or extra invulnerability for melee characters as a class.
 - Hit flash, impact particles, camera shake, and short hit-stop where appropriate.
-- Collision layers configured consistently from the beginning.
+- Collision layers configured consistently from the beginning. Factory steam hazards use faction-neutral damage and can hurt enemies as well as the player.
 
 ### Floor 1 theme, enemies, and boss
 
-A brass-and-iron factory has become lethal after its robots went insane. Warm yellow/orange industrial lighting, abandoned materials and tools, exposed machinery, and telegraphed hot-steam vents define the floor.
+A brass-and-iron factory has become lethal after its augmented Robot Engineer deliberately turned the robots violent as part of a plan to seize the city. Warm yellow/orange industrial lighting, abandoned materials and tools, exposed machinery, and telegraphed hot-steam vents define the floor.
 
 Three enemies teach the boss's major attack families:
 
@@ -83,9 +83,9 @@ Three enemies teach the boss's major attack families:
 2. **Hammer Robot** — a hammer head with legs that winds up like a baseball batter and launches oversized nails.
 3. **Welder Robot** — a slow heavy machine that lowers its mask and commits to a welding-flame sweep or burning lane.
 
-The **Robot Engineer** boss fights in a cluttered workshop using readable versions of all three attack families. In the second phase, the engineer summons a controlled number of robots. On defeat, the engineer surrenders before the malfunctioning creations turn on their maker. The run awards an item, and the first victory permanently adds a framed display of the engineer's main hammer to the lobby.
+The **Robot Engineer** boss fights in a cluttered workshop using readable versions of all three attack families. In the second phase, the engineer summons a controlled number of robots. On defeat, the engineer surrenders before the malfunctioning creations turn on their maker. The run awards a seeded random eligible item, and the first victory permanently adds a framed display of the engineer's main hammer to the lobby.
 
-See [Floor 1: Factory Uprising](FLOOR_01_DESIGN.md) for visuals, encounter teaching order, telegraph rules, boss phases, and art requirements.
+See [Floor 1: The Factory](FLOOR_01_DESIGN.md) for visuals, encounter teaching order, telegraph rules, boss phases, and art requirements.
 
 ### Room and run loop
 
