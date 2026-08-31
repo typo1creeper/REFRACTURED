@@ -1,0 +1,11 @@
+# Godot 4 generated files
+.godot/
+*.tmp
+
+# Local exports and editor metadata
+export.cfg
+export_presets.cfg
+
+# Python checks
+__pycache__/
+*.pyc

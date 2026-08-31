@@ -1,7 +1,8 @@
 # REFRACTURED — Update 0.1 Plan
 
 **Working title:** The First Spark  
-**Stage:** 1 — Suggesting and thinking  
+**Stage:** 2 implemented — ready for Stage 3 playtesting, balancing, and visual replacement
+
 **Engine:** Godot 4.7  
 **Targets:** Windows/Linux initially, with mobile-ready controls and UI
 
