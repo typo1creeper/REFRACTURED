@@ -56,8 +56,8 @@ The first build should prove that the basic gameplay is fun before adding a larg
 - Aim independently using mouse, controller right stick, or mobile aiming control when the character supports free aiming.
 - Separate inputs for primary attack, innate character ability, and carried active item.
 - Character-specific equipment integrity, armor-damage response, knockback, equipment failure, and restart.
-- One fully playable steam-shooting starter: temporary name **The Boilerhand**.
-- One approachable sword knight and early unlock: temporary name **The Brass Warden**.
+- One starting sword knight available immediately: temporary name **The Brass Warden**.
+- One steam-shooting character purchased with persistent currency: temporary name **The Boilerhand**.
 - One velocity-driven sword prototype: temporary name **The Gyreblade**.
 - One isolated tethered-ball physics test, promoted to normal gameplay only after it is stable.
 - A dash is not part of the universal controller, but a collectible active item provides a dependable dash; unusual characters may also have their own mobility mechanics.
@@ -68,7 +68,8 @@ See [Character and Active Item Design](CHARACTER_SYSTEM.md) for the detailed pro
 
 - Reusable projectile, melee-hit, continuous-area, and status-buildup systems.
 - Fire rate, projectile speed, damage, lifetime, spread, piercing, ricochet, split-projectile, melee arc, and damage-over-time properties.
-- Enemy contact damage.
+- Isaac-like contact damage and approximately one-second post-hit invulnerability, implemented originally and applied consistently to accepted hits.
+- No automatic defense, damage reduction, or extra invulnerability for melee characters as a class.
 - Hit flash, impact particles, camera shake, and short hit-stop where appropriate.
 - Collision layers configured consistently from the beginning.
 
@@ -124,7 +125,8 @@ Every character has a separate slot for collectible active items, even when that
 - Full and half integrity segments, character-specific maximums, and temporary overfixed protection.
 - Original industrial repair stations with half-to-four-unit capacity shown by illuminated bulbs.
 - Standard stations restore normal integrity; Overfix stations add disposable protection beyond the normal maximum.
-- Shop and post-boss station placements, with remaining capacity preserved during backtracking.
+- One paid fixing station in the shop and one guaranteed free fixing station after the boss, with remaining capacity preserved during backtracking.
+- Controlled small-repair drops averaging approximately one opportunity per two cleared combat rooms without a strict guarantee.
 - Original machine silhouettes and branding rather than copying the referenced GENT station design.
 
 See [Equipment Integrity and Repair System](HEALTH_AND_REPAIR_SYSTEM.md) for the complete proposal.
@@ -193,11 +195,23 @@ docs/
 - `RunManager` — run seed, room progression, collected upgrades, and statistics.
 - `AudioManager` — music and sound buses.
 - `SettingsManager` — volume, display, accessibility, and saved options.
-- Resource-based enemy and upgrade definitions.
+- Resource-based character, enemy, active-item, and upgrade definitions.
+- Versioned persistent profile containing meta currency and character unlocks.
+- Separate run and persistent currencies.
 - Signals/groups for loose coupling between gameplay systems.
 - Seeded random number generation where practical.
 
-## 5. Quality requirements
+## 5. Initial meta-progression
+
+- Brass Warden is the free starting character.
+- Boilerhand is the first and initially only character purchased with persistent currency.
+- Both failed and victorious runs award persistent currency, primarily based on meaningful progress and with a victory bonus.
+- Run-shop currency and persistent unlock currency remain separate.
+- Character purchases and currency are stored safely in a versioned profile.
+
+See [Initial Meta-Progression](META_PROGRESSION.md) for award and save rules.
+
+## 6. Quality requirements
 
 Update 0.1 is complete when:
 
@@ -206,6 +220,7 @@ Update 0.1 is complete when:
 - Movement, aiming, primary attacks, innate abilities, and active items work with keyboard/mouse and controller.
 - The player can fight all three enemy types and select upgrades.
 - Generated floors are connected, reproducible by seed, obey mandatory special-room rules, and support backtracking without resetting cleared rooms.
+- Failed and victorious runs award and safely save persistent currency; the Boilerhand can be purchased permanently while the Brass Warden is always available.
 - Automated generation checks pass across thousands of seeds without an unreachable room or unbounded retry.
 - At least one upgrade visibly changes projectile behavior rather than only changing a number.
 - UI remains usable at common 16:9 desktop sizes and on a simulated mobile viewport.
@@ -214,26 +229,26 @@ Update 0.1 is complete when:
 - The project includes controls and test instructions in the README.
 - A distributable project ZIP is created after Stage 3.
 
-## 6. Explicitly postponed
+## 7. Explicitly postponed
 
 These are good future features, but including them now would delay the first playable build:
 
 - Procedurally generated multi-floor dungeon.
 - Shops, treasure rooms, secrets, and NPCs.
 - A large character and weapon roster beyond the initial character and physics prototypes.
-- Meta-progression and permanent unlocks.
+- Meta-progression beyond the initial persistent currency and Boilerhand purchase.
 - Saving an active run.
 - Full soundtrack and final sound design.
 - Online or local multiplayer.
 - Large boss roster.
 - Localization.
 
-## 7. Development order for Stage 2
+## 8. Development order for Stage 2
 
 1. Create and configure the Godot project.
-2. Build the composed player shell, Boilerhand kit, aiming, and camera.
+2. Build the composed player shell, Brass Warden kit, aiming, and camera.
 3. Build reusable integrity, hurtbox, hitbox, projectile, melee, status, innate-ability, and active-item components.
-4. Add the Brass Warden using the shared shell and melee components.
+4. Add the Boilerhand using the shared shell and continuous-area/status components.
 5. Prototype the Gyreblade and tethered-ball physics in isolated test rooms.
 6. Build the three enemy behaviors.
 7. Add seeded floor-graph generation, room persistence, backtracking, combat flow, spawning, special-room rules, and minimap.
@@ -242,13 +257,13 @@ These are good future features, but including them now would delay the first pla
 10. Add placeholder art, feedback effects, and audio.
 11. Run automated/static checks and manual gameplay tests.
 
-## 8. Decisions to confirm
+## 9. Decisions to confirm
 
 Before Stage 2, confirm or change these defaults:
 
 - **Perspective:** top-down, with free 360-degree aiming.
 - **Primary controls:** WASD + mouse, twin-stick controller, and optional twin-stick mobile controls.
-- **First characters:** The Boilerhand as a steam-shooting starter and the Brass Warden as an approachable sword-based early unlock.
+- **First characters:** The Brass Warden as the free sword-based starter and the Boilerhand as the first persistent-currency purchase.
 - **First build:** one polished combat room and upgrade loop rather than a broad but unfinished dungeon.
 - **Visual tone:** a strong brass-and-steel industrial opening; later eras receive distinct palettes and silhouettes when rifts are introduced.
 - **Difficulty:** challenging but forgiving enough to learn; quick restart after equipment failure.

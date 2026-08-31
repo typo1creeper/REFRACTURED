@@ -8,7 +8,7 @@ REFRACTURED begins in a steampunk world of brass machinery, steam, pressure weap
 
 **Update 0.1 — The First Spark:** Stage 1 (planning)
 
-Read the [Update 0.1 plan](docs/UPDATE_001_PLAN.md) for the proposed first playable vertical slice, technical foundation, and completion requirements. The [character-system proposal](docs/CHARACTER_SYSTEM.md) describes transformative character mechanics, innate abilities, physics-based kits, and separate collectible active items. The [room and floor plan](docs/ROOM_AND_FLOOR_SYSTEM.md) defines seeded procedural layouts, special-room rules, backtracking, and the path from a short first floor toward longer runs. The [integrity and repair plan](docs/HEALTH_AND_REPAIR_SYSTEM.md) replaces biological health with damaged equipment, overfix protection, and bulb-driven repair stations.
+Read the [Update 0.1 plan](docs/UPDATE_001_PLAN.md) for the proposed first playable vertical slice, technical foundation, and completion requirements. The [character-system proposal](docs/CHARACTER_SYSTEM.md) describes transformative character mechanics, innate abilities, physics-based kits, and separate collectible active items. The [room and floor plan](docs/ROOM_AND_FLOOR_SYSTEM.md) defines seeded procedural layouts, special-room rules, backtracking, and the path from a short first floor toward longer runs. The [integrity and repair plan](docs/HEALTH_AND_REPAIR_SYSTEM.md) replaces biological health with damaged equipment, overfix protection, and bulb-driven repair stations. The [initial meta-progression plan](docs/META_PROGRESSION.md) defines end-of-run currency, the free Brass Warden starter, and the purchasable Boilerhand unlock.
 
 ## Update workflow
 

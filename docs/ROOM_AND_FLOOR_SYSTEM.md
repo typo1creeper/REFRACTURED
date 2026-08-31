@@ -77,10 +77,10 @@ This gives roughly 8–10 possible rooms, but the critical route to the boss rem
 
 ### Shop
 
-- Contains items, equipment repair, or utilities purchased using run currency.
+- Contains items, utilities, and one fixing station that charges run currency for repairs.
 - Normally appears once per floor.
 - Must be reachable before the boss.
-- Floor 1 should provide enough currency opportunities for at least one realistic purchase.
+- Floor 1 should provide enough run-currency opportunities for at least one realistic purchase or repair.
 
 ### Challenge room
 
@@ -105,7 +105,7 @@ This gives roughly 8–10 possible rooms, but the critical route to the boss rem
 - Placed at or near the greatest graph distance from the starting room.
 - Reached through a regular room rather than directly from a shop, treasure, challenge, or secret room.
 - Cannot be entered from the secret room in Update 0.1.
-- Defeating the boss completes the short 0.1 run; later versions open the route to the next floor.
+- Defeating the boss reveals one guaranteed free fixing station and completes the short 0.1 run; later versions open the route to the next floor.
 
 ## Proposed graph rules
 

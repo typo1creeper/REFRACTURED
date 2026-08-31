@@ -46,16 +46,17 @@ Recommended order when a hit is accepted:
 3. Normal equipment integrity.
 4. Equipment failure when no integrity remains.
 
-A short post-hit invulnerability window prevents one overlapping attack from removing several segments in a single physics frame. Multi-hit hazards can explicitly override or limit this protection when clearly telegraphed.
+After accepted damage, the character receives an Isaac-like post-hit invulnerability window, initially targeted at approximately one second and tuned by playtesting. The character flashes during this period. Enemy body contact causes damage and knockback, then respects the same invulnerability window, so remaining inside one enemy cannot drain integrity every physics frame. This familiar behavior will be implemented originally; no external game code or assets are copied.
 
 ## Repair stations
 
-Repair stations replace ordinary healing pickups as the main recovery system. They can appear:
+Repair stations are the main reliable recovery system. Smaller repair pickups can appear through a controlled random drop approximately once per two cleared combat rooms on average, while still feeling uncommon rather than guaranteed on a strict schedule. A drop director can raise the chance after a dry streak and consider missing integrity without always rescuing the player.
 
-- In shops.
-- After boss fights.
-- In rare regular or secret rooms.
-- As rewards from challenges.
+Repair stations appear:
+
+- Once in each shop, charging run currency for repairs.
+- Once after every defeated boss, available without a shop payment.
+- Potentially in rare secret rooms or as challenge rewards in later balancing.
 - In future hub or floor-transition spaces where appropriate.
 
 ### Stored repair capacity
@@ -80,7 +81,7 @@ This makes the bulbs both decoration and readable gameplay UI.
 5. The HUD updates segment by segment.
 6. The station stops automatically when the player is full, cannot pay, or the station is empty.
 
-Shop stations may charge per half-unit or per use. Boss-reward stations can be free. Exact prices and guaranteed capacities require playtesting.
+The shop station charges per half-unit or per use; the exact pricing model requires playtesting. The post-boss station is guaranteed and free, with its displayed repair capacity still determining how much it can restore.
 
 ## Station families
 
@@ -162,7 +163,7 @@ The shared system should expose hooks without checking character names:
 
 Examples:
 
-- Brass Warden blocks before integrity is removed.
+- Brass Warden's explicitly timed block resolves before integrity is removed, but being melee grants no automatic damage reduction, extra invulnerability, or special defense.
 - Boilerhand could regain pressure when repaired.
 - A fragile character may gain damage while at one remaining segment.
 - An upgrade may cause broken overfix segments to explode into shrapnel.
@@ -173,12 +174,14 @@ Examples:
 - Full and half integrity segments.
 - Character-specific maximum values.
 - Temporary overfixed integrity.
-- Short post-hit invulnerability.
+- Approximately one-second post-hit invulnerability with flashing, applied consistently to contact and other accepted damage.
+- No automatic defensive bonus for melee characters.
+- Controlled small-repair drops averaging roughly one opportunity per two cleared combat rooms.
 - Standard and Overfix station types.
 - Station capacities from half to four units.
 - Bulbs that turn off as stored repair is consumed.
-- Free boss-exit repair station.
-- Purchasable shop repair station.
+- One guaranteed free post-boss repair station.
+- One paid repair station in the shop.
 - Persistent station capacity during backtracking.
 - Sparks, hit flash, knockback, break animation, and equipment-failure screen.
 
@@ -189,8 +192,9 @@ Reinforcement and Improvised Patch stations can be included if the foundation is
 - Final name for the durability resource: Integrity, Armor, Condition, or another term.
 - Starting and maximum integrity for each first character.
 - Default damage dealt by common enemies.
-- Exact post-hit invulnerability duration.
+- Fine-tuned post-hit invulnerability duration around the initial one-second target.
 - Overfix stacking cap.
-- Whether free post-boss repair is guaranteed and how much it restores.
+- Capacity of the guaranteed free post-boss station.
 - Whether shop stations charge per half-unit or one price per use.
+- Exact controlled-drop odds needed to produce the intended average repair frequency.
 - Final station and HUD sprite designs.

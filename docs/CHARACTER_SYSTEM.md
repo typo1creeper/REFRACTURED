@@ -56,22 +56,9 @@ Physics-driven characters are a major part of REFRACTURED's identity, but their 
 
 The roster needs approachable characters alongside its highly experimental ones. A conventional character should be easy to understand, but still possess a recognizable personal mechanic.
 
-### 1. The Boilerhand — approachable steam shooter
+### The Brass Warden — starting sword knight
 
-**Purpose:** Establishes the steampunk world's normal combat language and gives new players an immediately readable ranged character.
-
-- **Primary:** A short-to-medium-range Steamcaster that emits a continuous cone of pressurized steam.
-- **Pressure resource:** Firing consumes pressure; pressure rebuilds when the trigger is released. The player learns a simple fire-and-recover rhythm instead of constantly holding the button.
-- **Passive — Scalding Point:** Enemies continuously exposed to steam become scalded and take a burst of damage. The buildup is clearly displayed on the target.
-- **Active — Overpressure:** Immediately consume all stored pressure in a circular blast that damages enemies, destroys or redirects light projectiles, and pushes the character slightly backward.
-- **Playstyle:** Approachable aiming and movement, close-range risk, crowd control, and resource timing.
-- **Upgrade interests:** Cone width, range, pressure capacity, recharge speed, scald effects, knockback, and steam clouds.
-
-The steam must remain visually readable and cannot hide enemy attacks. This character is the recommended first playable starter. **Boilerhand** is only a working name.
-
-### 2. The Brass Warden — approachable sword knight
-
-**Purpose:** Provides a direct melee character with familiar movement and attacks before players unlock stranger physics-driven kits.
+**Purpose:** The starting character, providing direct melee combat with familiar movement and attacks before players unlock alternative and stranger physics-driven kits.
 
 - **Visual identity:** A steampunk knight using riveted armor, a piston-assisted sword, and a compact mechanical guard or shield.
 - **Primary:** A deliberate three-strike sword sequence. The first two attacks reposition slightly; the third produces a wider, heavier finishing arc.
@@ -80,9 +67,22 @@ The steam must remain visually readable and cannot hide enemy attacks. This char
 - **Playstyle:** Simple directional melee, careful spacing, facing, and timing.
 - **Upgrade interests:** Sword reach, combo finishers, guard arc, counter effects, armor, and effects triggered by close-range kills.
 
-This can be an early steampunk character. A true historical medieval knight can later arrive through a meta-progression rift and use a different mechanic, preventing the two characters from becoming palette swaps. **Brass Warden** is only a working name.
+This is the starting steampunk character and is available without purchase. A true historical medieval knight can later arrive through a meta-progression rift and use a different mechanic, preventing the two characters from becoming palette swaps. **Brass Warden** is only a working name.
 
-### 3. The Gyreblade — velocity-driven sword fighter
+### The Boilerhand — approachable steam shooter
+
+**Purpose:** The first character purchased with persistent currency, offering an immediately readable ranged alternative to the starting melee character.
+
+- **Primary:** A short-to-medium-range Steamcaster that emits a continuous cone of pressurized steam.
+- **Pressure resource:** Firing consumes pressure; pressure rebuilds when the trigger is released. The player learns a simple fire-and-recover rhythm instead of constantly holding the button.
+- **Passive — Scalding Point:** Enemies continuously exposed to steam become scalded and take a burst of damage. The buildup is clearly displayed on the target.
+- **Active — Overpressure:** Immediately consume all stored pressure in a circular blast that damages enemies, destroys or redirects light projectiles, and pushes the character slightly backward.
+- **Playstyle:** Approachable aiming and movement, close-range risk, crowd control, and resource timing.
+- **Upgrade interests:** Cone width, range, pressure capacity, recharge speed, scald effects, knockback, and steam clouds.
+
+The steam must remain visually readable and cannot hide enemy attacks. This is the only currency-purchased character planned for the initial version. **Boilerhand** is only a working name.
+
+### The Gyreblade — velocity-driven sword fighter
 
 **Core mechanic:** A sword orbits/spins according to the character's movement speed and direction.
 
@@ -96,7 +96,7 @@ This can be an early steampunk character. A true historical medieval knight can 
 
 The sword must use controlled physics rather than a purely decorative animation. However, its orbit may use a custom deterministic simulation instead of unrestricted `RigidBody2D` behavior to keep it fair and stable.
 
-### 4. The Ballast — tethered-ball movement character
+### The Ballast — tethered-ball movement character
 
 **Core mechanic:** A heavy ball is physically attached to the character. The ball affects movement and acts as both a weapon and a positional tool.
 
@@ -183,8 +183,9 @@ PlayerShell
 
 ## Unlock philosophy
 
-- Begin with one accessible character that teaches the core room loop.
-- Unlock early alternate characters quickly enough to demonstrate the game's variety.
+- Begin with the Brass Warden available for free to teach the core room loop.
+- Make the Boilerhand the first and initially only character purchased with persistent currency.
+- Award persistent currency after both failed and successful runs, with rewards based on progress and a victory bonus.
 - More complex physics characters can require achievements or boss victories.
 - Unlock requirements should encourage discovery, not repetitive grinding.
 - Later rift-era characters remain inaccessible until their corresponding meta-progression phase has been reached.
@@ -193,8 +194,8 @@ PlayerShell
 
 To prove the system without building an unmanageable roster:
 
-- Fully playable Boilerhand starter.
-- Fully playable Brass Warden as an early unlock, if the first character framework is stable.
+- Fully playable Brass Warden starter.
+- Fully playable Boilerhand as the first persistent-currency character unlock, if the first character framework is stable.
 - A polished Gyreblade physics prototype, promoted to playable if controls pass testing.
 - A separate Ballast mechanics test room; full integration can follow after tether behavior is stable.
 - Character ability and active-item inputs implemented separately.
